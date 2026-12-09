@@ -35,6 +35,7 @@ git-creds := /usr/share/doc/git/contrib/credential/libsecret/git-credential-libs
 gnome-tweaks := /usr/bin/gnome-tweaks
 golang_version = 1.20
 golang := $(HOME)/.asdf/shims/go
+gparted := /usr/sbin/gparted
 krew := $(HOME)/.asdf/shims/kubectl-krew
 krew_version = 0.4.3
 kubectl := $(HOME)/.asdf/shims/kubectl
@@ -58,7 +59,7 @@ zsh := /usr/bin/zsh
 zsh-auto := $(HOME)/.oh-my-zsh/custom/plugins/zsh-autosuggestions
 
 .PHONY: all
-all: $(oh-my-zsh) $(zsh-auto) dotfiles login-shell $(cmake) $(solarized) gh $(golang) $(git-creds) $(vim) $(nvim) $(tmux) $(tpm) $(curl) $(asdf-init) $(gnome-tweaks) $(copyq) gnome-desktop
+all: $(oh-my-zsh) $(zsh-auto) dotfiles login-shell $(cmake) $(solarized) gh $(golang) $(git-creds) $(vim) $(nvim) $(tmux) $(tpm) $(curl) $(asdf-init) $(gnome-tweaks) $(copyq) $(gparted) gnome-desktop
 
 .PHONY: run-once
 run-once: apt-utils chrome zoom gnome-extensions
@@ -111,6 +112,11 @@ sops: | $(curl)
 cmake: $(cmake)
 $(cmake):
 	$(apt) -y install cmake
+
+.PHONY: gparted
+gparted: $(gparted)
+$(gparted):
+	$(apt) -y install gparted
 
 .PHONY: gnome-tweaks
 gnome-tweaks: $(gnome-tweaks)
