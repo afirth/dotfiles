@@ -7,7 +7,10 @@ Modified from geerlinguy. This stuff is just here for me to set up my boxes. If 
 # Ubuntu 22.04
 ```
 sudo apt-get update
-sudo apt-get install -y git make
+sudo apt-get install -y git make software-properties-common
+sudo add-apt-repository --yes ppa:apt-fast/stable
+sudo apt-get update
+sudo apt-get install -y apt-fast
 mkdir ~/git
 cd ~/git && git clone https://github.com/afirth/dotfiles
 cd dotfiles
@@ -21,10 +24,9 @@ cd mac-dev-playbook && ansible-playbook main.yml -i inventory -K --tags "dotfile
 
 ## Makefile development
 
-Package recipes use `sudo apt-fast` by default. If apt-fast is missing, the
-helper installs it from `ppa:apt-fast/stable` using APT, then forwards the package
-operation to apt-fast. Override `apt` to use another privileged package manager,
-for example `make apt="sudo apt-get"`.
+Package recipes call `apt-fast` directly. Install it before running Make.
+Override `apt` to use another package manager, for example
+`make apt="sudo apt-get"`.
 Installations run serially even with `make -j`, because APT and asdf share mutable
 state. The default setup sets Zsh as your login shell. Run `make login-shell`
 to apply the shell setup on its own, then log out and back in.
@@ -63,9 +65,8 @@ for the machine's Ubuntu or Debian codename and amd64/arm64 architecture. Ubuntu
 22.04 uses `jammy`. The release must be available in Cloudflare's repository.
 The target installs the repository signing key with a scoped `signed-by` keyring,
 then installs `cloudflare-warp`. An installed package is left unchanged on repeat
-runs; use apt-fast to upgrade it. Package operations use `sudo apt-fast`; the
-helper installs apt-fast from its Ubuntu PPA through APT if it is missing.
-On Debian, install apt-fast before running this target.
+runs. Package operations use the Makefile’s `apt` setting by default and
+can be overridden with `warp-apt`.
 
 Registration and connection are explicit steps, following Cloudflare's
 [Linux client instructions](https://developers.cloudflare.com/warp-client/get-started/linux/):

@@ -135,16 +135,6 @@ class CloudflareWarpTests(unittest.TestCase):
         self.assertEqual(self.calls('curl'), [])
         self.assertEqual(before, (self.repo.read_bytes(), self.keyring.read_bytes()))
 
-    def test_missing_apt_fast_is_bootstrapped_before_installing_warp(self):
-        (self.bin / 'apt-fast').unlink()
-        self.make()
-        self.assertEqual(self.calls('apt-get'), [
-            ['update'], ['install', '-y', 'software-properties-common'],
-            ['update'], ['install', '-y', 'apt-fast']])
-        self.assertEqual(self.calls('add-apt-repository'), [['--yes', 'ppa:apt-fast/stable']])
-        self.assertIn(['install', '-y', 'cloudflare-warp'], self.calls('apt-fast'))
-        self.assertTrue(self.installed.exists())
-
     def test_arm64_uses_native_architecture(self):
         self.env['TEST_ARCH'] = 'arm64'
         self.make()

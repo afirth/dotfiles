@@ -228,34 +228,14 @@ class MakefileTests(unittest.TestCase):
         # Only Zsh was absent; no GitHub repository or gh package was needed.
         self.assertEqual(self.calls('apt-fast'), [['install', '-y', 'zsh']])
 
-    def test_apt_utils_uses_privileged_package_manager(self):
+    def test_apt_utils_calls_apt_fast_directly(self):
         self.make('apt-utils')
-        self.assertEqual(self.calls('sudo')[0][:3], ['apt-fast', 'install', '-y'])
+        self.assertEqual(self.calls('sudo'), [])
         self.assertIn('xclip', self.calls('apt-fast')[0])
         self.assertEqual(self.calls('apt-get'), [])
         self.assertEqual(self.calls('add-apt-repository'), [])
 
-    def test_missing_apt_fast_is_bootstrapped_once(self):
-        (self.bin / 'apt-fast').unlink()
-        self.make('apt-utils')
-        self.assertEqual(self.calls('apt-get'), [
-            ['update'], ['install', '-y', 'software-properties-common'],
-            ['update'], ['install', '-y', 'apt-fast']])
-        self.assertEqual(self.calls('add-apt-repository'), [['--yes', 'ppa:apt-fast/stable']])
-        self.assertIn('xclip', self.calls('apt-fast')[0])
-        self.make('apt-utils')
-        self.assertEqual(len(self.calls('apt-get')), 4)
-        self.assertEqual(len(self.calls('apt-fast')), 2)
-
-    def test_failed_bootstrap_stops_package_operation(self):
-        (self.bin / 'apt-fast').unlink()
-        self.env['FAIL_BOOTSTRAP'] = '1'
-        self.make('apt-utils', ok=False)
-        self.assertEqual(self.calls('apt-get'), [['update']])
-        self.assertEqual(self.calls('apt-fast'), [])
-        self.assertEqual(self.calls('add-apt-repository'), [])
-
-    def test_explicit_apt_override_skips_bootstrap(self):
+    def test_explicit_apt_override(self):
         (self.bin / 'apt-fast').unlink()
         self.make('apt-utils', apt='sudo apt-get')
         self.assertIn('xclip', self.calls('apt-get')[0])

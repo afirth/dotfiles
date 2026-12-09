@@ -18,7 +18,7 @@ dotfiles = .ackrc \
            .zshrc
 links := $(patsubst %,$(HOME)/%,$(dotfiles))
 
-apt ?= bash "$(CURDIR)/scripts/apt-fast.sh"
+apt ?= apt-fast
 asdf := $(HOME)/.asdf
 asdf-init := $(asdf)/asdf.sh
 aws := /usr/local/bin/aws
@@ -337,7 +337,7 @@ gtile:
 	dconf load /org/gnome/shell/extensions/$@/ < ./$@.dconf
 
 ## Cloudflare WARP (opt-in; registration and connection are separate)
-warp-apt ?= bash "$(CURDIR)/scripts/apt-fast.sh"
+warp-apt ?= $(apt)
 warp-os-release := /etc/os-release
 warp-keyring := /usr/share/keyrings/cloudflare-warp-archive-keyring.gpg
 warp-repo := /etc/apt/sources.list.d/cloudflare-client.list
