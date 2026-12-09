@@ -212,6 +212,10 @@ zle_highlight=(default:bold)
 fpath=($fpath ~/.zsh/completion)
 autoload -U compinit
 compinit
+# Register the alias with the completer shipped by the installed z plugin.
+if [[ -n ${_comps[zshz]} ]]; then
+  compdef z=zshz
+fi
 
 PATH="/home/afirth/perl5/bin${PATH:+:${PATH}}"; export PATH;
 PERL5LIB="/home/afirth/perl5/lib/perl5${PERL5LIB:+:${PERL5LIB}}"; export PERL5LIB;
