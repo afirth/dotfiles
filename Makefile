@@ -58,7 +58,7 @@ zsh := /usr/bin/zsh
 zsh-auto := $(HOME)/.oh-my-zsh/custom/plugins/zsh-autosuggestions
 
 .PHONY: all
-all: $(oh-my-zsh) $(zsh-auto) dotfiles $(cmake) $(solarized) gh $(golang) $(git-creds) $(vim) $(nvim) $(tmux) $(tpm) $(curl) $(docker) $(asdf-init) $(aws) $(awsume) $(gnome-tweaks) $(copyq) gnome-desktop $(python) $(nodejs) $(kubectl) $(kustomize) $(skaffold)
+all: $(oh-my-zsh) $(zsh-auto) dotfiles login-shell $(cmake) $(solarized) gh $(golang) $(git-creds) $(vim) $(nvim) $(tmux) $(tpm) $(curl) $(asdf-init) $(gnome-tweaks) $(copyq) gnome-desktop
 
 .PHONY: run-once
 run-once: apt-utils chrome zoom gnome-extensions
@@ -116,6 +116,16 @@ $(cmake):
 gnome-tweaks: $(gnome-tweaks)
 $(gnome-tweaks):
 	$(apt) -y install gnome-tweaks
+
+.PHONY: gnome-keyboard
+gnome-keyboard:
+	/usr/bin/python3 -c '\
+from gi.repository import Gio; \
+settings = Gio.Settings.new("org.gnome.desktop.input-sources"); \
+options = settings.get_strv("xkb-options"); \
+options = [option for option in options if not option.startswith("caps:")]; \
+assert settings.set_strv("xkb-options", options + ["caps:escape_shifted_capslock"]); \
+Gio.Settings.sync()'
 
 # Ubuntu 22.04 provides gh; avoid changing APT repositories on an existing install.
 .PHONY: gh
@@ -177,7 +187,7 @@ $(pipx):
 	$(apt) install -y pipx
 
 .PHONY: gnome-desktop
-gnome-desktop:
+gnome-desktop: gnome-keyboard
 	gsettings set org.gnome.shell.extensions.dash-to-dock autohide false
 	gsettings set org.gnome.shell.extensions.dash-to-dock dock-fixed false
 	gsettings set org.gnome.shell.extensions.dash-to-dock intellihide false
@@ -278,7 +288,15 @@ $(zsh-auto): | $(oh-my-zsh)
 ### zsh itself
 $(zsh):
 	$(apt) install -y zsh
-	@echo 'To change your login shell, run: chsh -s /usr/bin/zsh'
+
+.PHONY: login-shell
+login-shell: $(zsh-auto) dotfiles $(tmux)
+	@username="$$(id -un)"; \
+	account="$$(getent passwd "$$username")"; \
+	if [[ "$${account##*:}" != "$(zsh)" ]]; then \
+		sudo chsh -s "$(zsh)" "$$username"; \
+		echo 'Log out and back in to start using Zsh.'; \
+	fi
 
 ## curl
 .PHONY: curl

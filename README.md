@@ -26,8 +26,8 @@ helper installs it from `ppa:apt-fast/stable` using APT, then forwards the packa
 operation to apt-fast. Override `apt` to use another privileged package manager,
 for example `make apt="sudo apt-get"`.
 Installations run serially even with `make -j`, because APT and asdf share mutable
-state. After installing Zsh, change your login shell explicitly with
-`chsh -s /usr/bin/zsh` if desired.
+state. The default setup sets Zsh as your login shell. Run `make login-shell`
+to apply the shell setup on its own, then log out and back in.
 
 Run the Makefile regression checks without installing packages or changing your
 home directory:

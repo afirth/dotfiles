@@ -3,7 +3,7 @@
 function sourcef {
   if [ -f "$1" ]
   then
-    source $1
+    source "$1"
   fi
 }
 
@@ -14,10 +14,12 @@ if [[ -f ${shell_path} && $BASH_VERSION == "3."* ]]; then
   chsh -s ${shell_path} && echo Login shell updated to $(${shell_path} --version), relaunch.
 fi
 sourcef ${HOME}/.bashrc
-# bash-completion (bash 3.x)
-sourcef $(brew --prefix)/etc/bash_completion
-# bash-completion@2 (bash 4.x)
-sourcef $(brew --prefix)/share/bash-completion/bash_completion
+# Homebrew bash completion, when Homebrew is installed.
+if command -v brew >/dev/null 2>&1 && brew_prefix=$(brew --prefix); then
+  sourcef "$brew_prefix/etc/bash_completion"
+  sourcef "$brew_prefix/share/bash-completion/bash_completion"
+  unset brew_prefix
+fi
 ## Longer history
 export HISTSIZE=500
 # aliases
@@ -87,7 +89,11 @@ fixws() {
 
 # Perl
 # By default non-brewed cpan modules are installed to the Cellar. Persist them across updates with local::lib
-eval "$(perl -I$HOME/perl5/lib/perl5 -Mlocal::lib=$HOME/perl5)"
+if command -v perl >/dev/null 2>&1 &&
+   perl_local_lib=$(perl -I"$HOME/perl5/lib/perl5" "-Mlocal::lib=$HOME/perl5" 2>/dev/null); then
+  eval "$perl_local_lib"
+fi
+unset perl_local_lib
 
 # Python
 #no more .pyc files

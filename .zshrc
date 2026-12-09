@@ -38,8 +38,10 @@ export PATH=$PATH:/usr/local/kubebuilder/bin
 ZSH_THEME="afirth"
 
 ## zsh options
-# always start in tmux
-export ZSH_TMUX_AUTOSTART=true
+# Start tmux when zsh is attached to a terminal.
+if [[ -t 0 && -t 1 ]]; then
+  export ZSH_TMUX_AUTOSTART=true
+fi
 # change autosuggest color for solarized dark
 export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=60'
 
@@ -55,7 +57,6 @@ plugins=(
   aws
   common-aliases
   docker
-  fzf
   gcloud
   git
   golang
@@ -66,6 +67,10 @@ plugins=(
   z # fast dir switching
   zsh-autosuggestions # fish style autocomplete
 )
+
+if (( $+commands[fzf] )) || [[ -d ${FZF_BASE:-$HOME/.fzf} ]]; then
+  plugins+=(fzf)
+fi
 
 DISABLE_MAGIC_FUNCTIONS=true #BUG https://stackoverflow.com/questions/25614613/how-to-disable-zsh-substitution-autocomplete-with-url-and-backslashes
 source $ZSH/oh-my-zsh.sh
@@ -216,12 +221,6 @@ compinit
 if [[ -n ${_comps[zshz]} ]]; then
   compdef z=zshz
 fi
-
-PATH="/home/afirth/perl5/bin${PATH:+:${PATH}}"; export PATH;
-PERL5LIB="/home/afirth/perl5/lib/perl5${PERL5LIB:+:${PERL5LIB}}"; export PERL5LIB;
-PERL_LOCAL_LIB_ROOT="/home/afirth/perl5${PERL_LOCAL_LIB_ROOT:+:${PERL_LOCAL_LIB_ROOT}}"; export PERL_LOCAL_LIB_ROOT;
-PERL_MB_OPT="--install_base \"/home/afirth/perl5\""; export PERL_MB_OPT;
-PERL_MM_OPT="INSTALL_BASE=/home/afirth/perl5"; export PERL_MM_OPT;
 
 alias kcuc-prod='kubectl config set current-context platform-production'
 alias kcuc-dev='kubectl config set current-context platform-development'
