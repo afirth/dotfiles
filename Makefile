@@ -28,6 +28,7 @@ copyq := /usr/bin/copyq
 curl := /usr/bin/curl
 docker := /usr/bin/docker
 eksctl := $(HOME)/.local/bin/eksctl
+fzf := /usr/bin/fzf
 gh := /usr/bin/gh
 gcloud-key := /usr/share/keyrings/cloud.google.gpg
 gcloud-repo := /etc/apt/sources.list.d/google-cloud-sdk.list
@@ -59,7 +60,7 @@ zsh := /usr/bin/zsh
 zsh-auto := $(HOME)/.oh-my-zsh/custom/plugins/zsh-autosuggestions
 
 .PHONY: all
-all: $(oh-my-zsh) $(zsh-auto) dotfiles login-shell $(cmake) $(solarized) gh $(golang) $(git-creds) $(vim) $(nvim) $(tmux) $(tpm) $(curl) $(asdf-init) $(gnome-tweaks) $(copyq) $(gparted) gnome-desktop
+all: $(oh-my-zsh) $(zsh-auto) dotfiles login-shell $(cmake) $(solarized) gh $(golang) $(git-creds) $(vim) $(nvim) $(tmux) $(tpm) $(curl) $(asdf-init) $(gnome-tweaks) $(copyq) $(gparted) $(fzf) gnome-desktop
 
 .PHONY: run-once
 run-once: apt-utils chrome zoom gnome-extensions
@@ -112,6 +113,11 @@ sops: | $(curl)
 cmake: $(cmake)
 $(cmake):
 	$(apt) -y install cmake
+
+.PHONY: fzf
+fzf: $(fzf)
+$(fzf):
+	$(apt) -y install fzf
 
 .PHONY: gparted
 gparted: $(gparted)
