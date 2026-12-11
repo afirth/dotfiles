@@ -24,6 +24,7 @@ asdf-init := $(asdf)/asdf.sh
 aws := /usr/local/bin/aws
 awsume := $(HOME)/.local/bin/awsume
 cmake := /usr/bin/cmake
+copilot := $(HOME)/.local/bin/copilot
 copyq := /usr/bin/copyq
 curl := /usr/bin/curl
 docker := /usr/bin/docker
@@ -150,6 +151,14 @@ $(gh):
 $(HOME)/.oh-my-zsh/completions/_gh: | $(gh) $(oh-my-zsh)
 	mkdir -p "$(@D)"
 	$(gh) completion -s zsh > "$@"
+
+.PHONY: copilot
+copilot: $(copilot)
+$(copilot): | $(curl)
+	stage="$$(mktemp -d)"; \
+	trap 'rm -rf "$$stage"' EXIT; \
+	"$(curl)" -fsSL https://gh.io/copilot-install -o "$$stage/install.sh"; \
+	PREFIX="$(HOME)/.local" bash "$$stage/install.sh"
 
 .PHONY: copyq
 copyq: $(copyq)
