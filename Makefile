@@ -68,7 +68,9 @@ run-once: apt-utils chrome zoom gnome-extensions
 ## Not idempotent targets
 .PHONY: apt-utils
 apt-utils:
-	$(apt) install -y tree ack jq p7zip pavucontrol xclip
+	$(apt) install -y tree ack jq p7zip pavucontrol xclip \
+		dnsutils htop iotop lsof sysstat tcpdump traceroute mtr-tiny \
+		iperf3 iftop nethogs nload
 
 .PHONY: gnome-extensions
 gnome-extensions: gtile hidetopbar

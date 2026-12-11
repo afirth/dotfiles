@@ -42,6 +42,23 @@ These checks execute Make and Bash with stubbed package managers, network client
 and desktop commands. They cover dependency ordering, repeat runs and failures;
 a full desktop installation still needs validation on Ubuntu 22.04.
 
+## Ubuntu hibernation
+
+On Ubuntu 24.04 with an ext4 root filesystem and GRUB, run this from the
+dotfiles checkout:
+
+```sh
+sudo ./enable-hibernation.sh
+```
+
+The script adds a 20 GiB swap file at `/swap-hibernate.img` alongside existing
+swap and configures GRUB to resume from it. The swap file is on the root
+filesystem, so it shares that filesystem's encryption.
+
+Reboot into Ubuntu to load the resume settings. Save your work, run
+`sudo systemctl hibernate`, then power the machine back on and confirm that
+your session is restored.
+
 ## Description
 
 My configuration. OSX centric
