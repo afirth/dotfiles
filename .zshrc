@@ -95,6 +95,8 @@ bindkey "^[[6~" history-beginning-search-forward
 # For a full list of active aliases, run `alias`.
 #
 
+alias orchestrator="codex -C \"\$HOME/git/afirth/skyrim-lang\" '\$orchestrator'"
+
 alias zzz="systemctl suspend -i"
 alias ll='ls -laht'
 #preserve aliases in watch commands. can't pass args though
