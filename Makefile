@@ -44,6 +44,7 @@ kubectl := $(HOME)/.asdf/shims/kubectl
 kubectl_version = 1.21.14
 kustomize := $(HOME)/.asdf/shims/kustomize
 kustomize_version = 4.5.7
+mangohud := /usr/bin/mangohud
 nodejs := $(HOME)/.asdf/shims/node
 nodejs_version := 17.9.1
 nvim := /usr/bin/nvim
@@ -121,6 +122,11 @@ $(cmake):
 fzf: $(fzf)
 $(fzf):
 	$(apt) -y install fzf
+
+.PHONY: mangohud
+mangohud: $(mangohud)
+$(mangohud):
+	$(apt) -y install mangohud
 
 .PHONY: gparted
 gparted: $(gparted)
