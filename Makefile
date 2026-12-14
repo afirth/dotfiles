@@ -21,6 +21,7 @@ links := $(patsubst %,$(HOME)/%,$(dotfiles))
 apt ?= apt-fast
 asdf := $(HOME)/.asdf
 asdf-init := $(asdf)/asdf.sh
+claude := $(HOME)/.local/bin/claude
 aws := /usr/local/bin/aws
 awsume := $(HOME)/.local/bin/awsume
 cmake := /usr/bin/cmake
@@ -45,6 +46,7 @@ kubectl_version = 1.21.14
 kustomize := $(HOME)/.asdf/shims/kustomize
 kustomize_version = 4.5.7
 mangohud := /usr/bin/mangohud
+nivel := $(HOME)/.local/bin/nivel
 nodejs := $(HOME)/.asdf/shims/node
 nodejs_version := 17.9.1
 nvim := /usr/bin/nvim
@@ -140,6 +142,18 @@ mangohud: $(mangohud)
 $(mangohud):
 	$(apt) -y install mangohud
 
+.PHONY: nivel
+nivel: $(nivel)
+$(nivel):
+	@test "$$(uname -s)-$$(uname -m)" = Linux-x86_64 || { echo 'Nivel provides a Linux binary for x86_64 only.' >&2; exit 1; }
+	stage="$$(mktemp -d)"; \
+	trap 'rm -rf "$$stage"' EXIT; \
+	"$(curl)" -fsSL https://github.com/machina-sports/nivel/releases/download/v0.1.0/nivel-v0.1.0-x86_64-unknown-linux-gnu.tar.gz -o "$$stage/nivel.tar.gz"; \
+	printf '%s  %s\n' '3fe7e2f597436d6f5c1f98558563e97a2477e55742ea14fc1a1d9e1c2e60a05d' "$$stage/nivel.tar.gz" | sha256sum -c -; \
+	tar -xzf "$$stage/nivel.tar.gz" --strip-components=1 -C "$$stage"; \
+	mkdir -p "$(@D)"; \
+	install -m 0755 "$$stage/nivel" "$@"
+
 .PHONY: gparted
 gparted: $(gparted)
 $(gparted):
@@ -177,6 +191,11 @@ $(copilot): | $(curl)
 	trap 'rm -rf "$$stage"' EXIT; \
 	"$(curl)" -fsSL https://gh.io/copilot-install -o "$$stage/install.sh"; \
 	PREFIX="$(HOME)/.local" bash "$$stage/install.sh"
+
+.PHONY: claude
+claude: $(claude)
+$(claude): | $(curl)
+	"$(curl)" -fsSL https://claude.ai/install.sh | bash
 
 .PHONY: copyq
 copyq: $(copyq)
