@@ -65,7 +65,7 @@ zsh-auto := $(HOME)/.oh-my-zsh/custom/plugins/zsh-autosuggestions
 all: $(oh-my-zsh) $(zsh-auto) dotfiles login-shell $(cmake) $(solarized) gh $(golang) $(git-creds) $(vim) $(nvim) $(tmux) $(tpm) $(curl) $(asdf-init) $(gnome-tweaks) $(copyq) $(gparted) $(fzf) gnome-desktop
 
 .PHONY: run-once
-run-once: apt-utils chrome zoom gnome-extensions
+run-once: apt-utils chrome zoom codex-desktop gnome-extensions
 
 ## Not idempotent targets
 .PHONY: apt-utils
@@ -101,6 +101,18 @@ zoom: | $(curl)
 	mkdir -p $(HOME)/Downloads
 	curl -fL https://zoom.us/client/latest/zoom_amd64.deb -o $(HOME)/Downloads/zoom.deb
 	$(apt) install -y $(HOME)/Downloads/zoom.deb
+
+chatgpt := /usr/bin/chatgpt
+.PHONY: codex-desktop
+codex-desktop: $(chatgpt)
+$(chatgpt): | $(curl)
+	arch="$$(dpkg --print-architecture)"; \
+	case "$$arch" in amd64|arm64) ;; \
+		*) echo "Unsupported Codex desktop architecture: $$arch" >&2; exit 1 ;; esac; \
+	stage="$$(mktemp -d)"; \
+	trap 'rm -rf "$$stage"' EXIT; \
+	curl -fL "https://persistent.oaistatic.com/codex-app-prod/linux/deb/latest/chatgpt_$${arch}.deb" -o "$$stage/chatgpt.deb"; \
+	$(apt) install -y "$$stage/chatgpt.deb"
 
 .PHONY: sops
 sops: | $(curl)
