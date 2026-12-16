@@ -137,7 +137,7 @@ class MakefileTests(unittest.TestCase):
     def test_dotfiles_bootstrap_order_and_repeatability(self):
         self.make('-j8', 'dotfiles')
         links = [p for p in self.home.rglob('*') if p.is_symlink()]
-        self.assertEqual(len(links), 11)
+        self.assertEqual(len(links), 13)
         for link in links:
             self.assertEqual(link.resolve(), ROOT / link.relative_to(self.home))
         before = self.log.read_text()

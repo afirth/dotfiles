@@ -42,6 +42,22 @@ These checks execute Make and Bash with stubbed package managers, network client
 and desktop commands. They cover dependency ordering, repeat runs and failures;
 a full desktop installation still needs validation on Ubuntu 22.04.
 
+## Dotfiles
+
+`make dotfiles` symlinks every path in the Makefile's `dotfiles` list from this
+checkout into `$HOME` at the same relative path. To track a new config file,
+move it into the repo at its `$HOME`-relative path, add it to that list, and run
+`make dotfiles`. Keep secrets and machine-specific credentials out of the repo.
+
+### Claude Code
+
+`.claude/settings.json` and `.claude/statusline-command.sh` are linked into
+`~/.claude/`. The status line mirrors the `afirth` zsh theme (cwd, git branch,
+dirty marker) and appends the model and context usage; it needs `jq`, which
+`make apt-utils` installs. Settings changed from inside Claude Code (for example
+`/config` or `/plugin`) are written through the symlink into this repo, so
+review and commit them like any other change.
+
 ## Ubuntu hibernation
 
 On Ubuntu 24.04 with an ext4 root filesystem and GRUB, run this from the

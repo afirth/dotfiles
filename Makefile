@@ -7,6 +7,8 @@ SHELL = /bin/bash
 
 dotfiles = .ackrc \
            .bash_profile \
+           .claude/settings.json \
+           .claude/statusline-command.sh \
            .config/autostart/inputplug.desktop \
            .local/bin/on-new-kbd.sh \
            .vim/scripts/partial_accept.vim \

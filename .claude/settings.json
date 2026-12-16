@@ -1,0 +1,40 @@
+{
+  "enabledPlugins": {
+    "lot-map@lot-map": true
+  },
+  "extraKnownMarketplaces": {
+    "lot-map": {
+      "source": {
+        "source": "github",
+        "repo": "alexeyw/lot-map"
+      }
+    }
+  },
+  "pluginConfigs": {
+    "lot-map@lot-map": {
+      "options": {
+        "openAtStart": true,
+        "contextCost": true,
+        "language": "en",
+        "hookRecords": false,
+        "hookReasons": false,
+        "guardedHooks": true,
+        "keepClosed": false,
+        "subagentNames": false,
+        "contextWindow": "model",
+        "theme": "auto",
+        "background": "solid",
+        "layout": "you-top",
+        "motion": "full",
+        "textSize": "footnote",
+        "logRows": "16",
+        "terminalView": "text"
+      }
+    }
+  },
+  "theme": "auto",
+  "statusLine": {
+    "type": "command",
+    "command": "sh ~/.claude/statusline-command.sh"
+  }
+}
